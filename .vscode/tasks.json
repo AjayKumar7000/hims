@@ -1,0 +1,78 @@
+{
+  // HIMS development tasks. Ctrl+Shift+B starts the whole app (API + website).
+  // Other tasks: Ctrl+Shift+P -> "Tasks: Run Task".
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "HIMS: Start",
+      "detail": "Start API (port 8000) and website (http://localhost:5173)",
+      "dependsOn": ["HIMS: API", "HIMS: Website"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HIMS: API",
+      "detail": "FastAPI backend with auto-reload on http://127.0.0.1:8000",
+      "type": "process",
+      "command": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
+      "args": ["-m", "uvicorn", "app.main:app", "--reload", "--host", "127.0.0.1", "--port", "8000"],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "presentation": { "group": "hims", "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": {
+        "owner": "hims-api",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": {
+          "activesBegin": true,
+          "beginsPattern": "Started reloader process|Will watch for changes",
+          "endsPattern": "Application startup complete"
+        }
+      }
+    },
+    {
+      "label": "HIMS: Website",
+      "detail": "React frontend (Vite) on http://localhost:5173",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "presentation": { "group": "hims", "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": {
+        "owner": "hims-web",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": {
+          "activesBegin": true,
+          "beginsPattern": "VITE",
+          "endsPattern": "Local:"
+        }
+      }
+    },
+    {
+      "label": "HIMS: Backend tests",
+      "type": "process",
+      "command": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
+      "args": ["-m", "pytest", "-q"],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "HIMS: Frontend tests",
+      "type": "shell",
+      "command": "npm test",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "HIMS: Update database",
+      "detail": "Apply database migrations (alembic upgrade head)",
+      "type": "process",
+      "command": "${workspaceFolder}/backend/.venv/Scripts/alembic.exe",
+      "args": ["upgrade", "head"],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    }
+  ]
+}

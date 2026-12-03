@@ -1,0 +1,47 @@
+# HTTPS reverse proxy. Set HIMS_DOMAIN (e.g. hims.your-hospital.org) for an
+# automatic Let's Encrypt certificate, or use "tls internal" for a hospital
+# intranet without public DNS.
+{$HIMS_DOMAIN:localhost} {
+	encode gzip
+
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+
+	# Uploads up to 20 MB (keep in line with HIMS_MAX_UPLOAD_MB)
+	request_body /api/* {
+		max_size 25MB
+	}
+
+	handle /api/* {
+		reverse_proxy api:8000 {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+
+	log {
+		output stdout
+		# Never log query strings or bodies
+		format filter {
+			wrap console
+			fields {
+				request>uri query {
+					delete *
+				}
+				request>headers>Cookie delete
+			}
+		}
+	}
+}

@@ -1,0 +1,23 @@
+# HIMS backend dependencies (pinned). Run `pip-audit -r requirements.txt` to check for known vulnerabilities.
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+starlette==0.41.3
+pydantic==2.10.4
+pydantic-settings==2.7.0
+email-validator==2.2.0
+python-multipart==0.0.20
+SQLAlchemy==2.0.36
+alembic==1.14.0
+psycopg[binary]==3.2.3
+argon2-cffi==23.1.0
+PyJWT==2.10.1
+pyotp==2.9.0
+qrcode[pil]==8.0
+cryptography==44.0.0
+Pillow==11.0.0
+pillow-heif==0.21.0
+pypdfium2==4.30.0
+httpx==0.28.1
+Jinja2==3.1.4
+xhtml2pdf==0.2.16
+tzdata==2024.2

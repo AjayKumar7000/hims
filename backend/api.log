@@ -1,0 +1,143 @@
+﻿.\.venv\Scripts\python.exe : INFO:     Started server process [36696]
+At line:1 char:327
++ ... ms\backend; .\.venv\Scripts\python.exe -m uvicorn app.main:app *> "c: ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO:     Started server process [36696]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO:     Waiting for application startup.
+2026-12-02 17:30:04,717 INFO hims.ocr: OCR worker started (provider=glm-ollama)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-12-02 17:30:06,661 INFO hims: GET ? 200 0ms
+2026-12-02 17:30:06,869 INFO hims: GET /api/options 401 16ms
+2026-12-02 17:31:52,208 INFO hims: GET /api/auth/me 401 0ms
+2026-12-02 17:31:52,224 INFO hims: POST /api/auth/refresh 401 0ms
+2026-12-02 17:31:52,238 INFO hims: POST /api/auth/refresh 401 0ms
+2026-12-02 17:31:53,885 INFO hims: POST /api/auth/login 200 265ms
+2026-12-02 17:31:53,980 INFO hims: GET /api/options 200 16ms
+2026-12-02 17:31:55,176 INFO hims: POST /api/admissions/search 200 46ms
+2026-12-02 17:31:56,130 INFO hims: GET /api/admissions/{admission_id}/events 200 62ms
+2026-12-02 17:31:56,156 INFO hims: GET /api/admissions/{admission_id} 200 93ms
+2026-12-02 17:31:56,238 INFO hims: GET /api/attachments/{attachment_id}/ocr 200 46ms
+2026-12-02 17:31:56,238 INFO hims: GET /api/attachments/{attachment_id}/ocr 200 46ms
+2026-12-02 17:31:56,257 INFO hims: GET /api/attachments/{attachment_id}/ocr 200 62ms
+2026-12-02 17:31:56,257 INFO hims: GET /api/attachments/{attachment_id}/ocr 200 62ms
+2026-12-02 17:32:00,684 INFO hims: GET /api/admissions/{admission_id}/summary/preview 200 46ms
+2026-12-02 17:32:54,071 INFO hims: POST /api/auth/refresh 200 62ms
+2026-12-02 17:34:52,577 INFO hims: GET /api/auth/me 200 172ms
+2026-12-02 17:34:52,906 INFO hims: GET /api/admissions/{admission_id} 200 468ms
+2026-12-02 17:34:52,953 INFO hims: GET /api/admissions/{admission_id}/summary/preview 200 516ms
+2026-12-02 17:34:57,623 INFO hims: POST /api/admissions/search 200 78ms
+2026-12-02 17:34:58,666 INFO hims: GET /api/admissions/{admission_id}/events 200 46ms
+2026-12-02 17:34:58,696 INFO hims: GET /api/admissions/{admission_id} 200 110ms
+2026-12-02 17:34:58,825 INFO hims: GET /api/attachments/{attachment_id}/ocr 200 62ms
+2026-12-02 17:35:19,767 INFO hims: POST /api/admissions/{admission_id}/attachments 201 328ms
+2026-12-02 17:35:19,835 INFO hims: GET /api/admissions/{admission_id} 200 46ms
+2026-12-02 17:35:20,500 INFO hims.ocr: OCR started for attachment 02a3a0a7-2caa-4b00-aa9f-01c21ff32de9 (attempt 1)
+2026-12-02 17:35:20,915 INFO hims: GET /api/admissions/{admission_id} 200 62ms
+2026-12-02 17:35:25,997 INFO hims: GET /api/admissions/{admission_id} 200 62ms
+2026-12-02 17:35:31,239 INFO hims: GET /api/admissions/{admission_id} 200 219ms
+2026-12-02 17:35:36,375 INFO hims: GET /api/admissions/{admission_id} 200 94ms
+2026-12-02 17:35:41,523 INFO hims: GET /api/admissions/{admission_id} 200 109ms
+2026-12-02 17:35:46,669 INFO hims: GET /api/admissions/{admission_id} 200 78ms
+2026-12-02 17:35:51,764 INFO hims: GET /api/admissions/{admission_id} 200 62ms
+2026-12-02 17:35:56,872 INFO hims: GET /api/admissions/{admission_id} 200 78ms
+2026-12-02 17:36:02,861 INFO hims: GET /api/admissions/{admission_id} 200 62ms
+2026-12-02 17:36:08,017 INFO hims: GET /api/admissions/{admission_id} 200 62ms
+2026-12-02 17:36:13,167 INFO hims: GET /api/admissions/{admission_id} 200 125ms
+2026-12-02 17:36:18,618 INFO hims: GET /api/admissions/{admission_id} 200 421ms
+2026-12-02 17:36:24,274 INFO hims: GET /api/admissions/{admission_id} 200 625ms
+2026-12-02 17:36:29,436 INFO hims: GET /api/admissions/{admission_id} 200 141ms
+2026-12-02 17:36:34,482 INFO hims: GET /api/admissions/{admission_id} 200 30ms
+2026-12-02 17:36:40,010 INFO hims: GET /api/admissions/{admission_id} 200 109ms
+2026-12-02 17:36:45,205 INFO hims: GET /api/admissions/{admission_id} 200 172ms
+2026-12-02 17:36:50,803 INFO hims: GET /api/admissions/{admission_id} 200 562ms
+2026-12-02 17:36:55,921 INFO hims: GET /api/admissions/{admission_id} 200 92ms
+2026-12-02 17:37:01,025 INFO hims: GET /api/admissions/{admission_id} 200 77ms
+2026-12-02 17:37:07,153 INFO hims: GET /api/admissions/{admission_id} 200 1046ms
+2026-12-02 17:37:12,415 INFO hims: GET /api/admissions/{admission_id} 200 140ms
+2026-12-02 17:37:17,614 INFO hims: GET /api/admissions/{admission_id} 200 141ms
+2026-12-02 17:37:22,769 INFO hims: GET /api/admissions/{admission_id} 200 125ms
+2026-12-02 17:37:27,985 INFO hims: GET /api/admissions/{admission_id} 200 155ms
+2026-12-02 17:37:33,060 INFO hims: GET /api/admissions/{admission_id} 200 46ms
+2026-12-02 17:37:38,343 INFO hims: GET /api/admissions/{admission_id} 200 233ms
+2026-12-02 17:37:49,542 INFO hims: GET /api/admissions/{admission_id} 200 6155ms
+2026-12-02 17:37:54,136 INFO hims: POST /api/auth/refresh 200 125ms
+2026-12-02 17:37:54,684 INFO hims: GET /api/admissions/{admission_id} 200 125ms
+2026-12-02 17:38:02,144 INFO hims: GET /api/admissions/{admission_id} 200 171ms
+2026-12-02 17:38:07,205 INFO hims: GET /api/admissions/{admission_id} 200 47ms
+2026-12-02 17:38:12,337 INFO hims: GET /api/admissions/{admission_id} 200 92ms
+2026-12-02 17:38:17,469 INFO hims: GET /api/admissions/{admission_id} 200 108ms
+2026-12-02 17:38:22,541 INFO hims: GET /api/admissions/{admission_id} 200 46ms
+2026-12-02 17:38:27,618 INFO hims: GET /api/admissions/{admission_id} 200 46ms
+2026-12-02 17:38:32,883 INFO hims: GET /api/admissions/{admission_id} 200 250ms
+2026-12-02 17:38:38,076 INFO hims: GET /api/admissions/{admission_id} 200 62ms
+2026-12-02 17:38:43,204 INFO hims: GET /api/admissions/{admission_id} 200 78ms
+2026-12-02 17:38:48,313 INFO hims: GET /api/admissions/{admission_id} 200 78ms
+2026-12-02 17:38:53,412 INFO hims: GET /api/admissions/{admission_id} 200 92ms
+2026-12-02 17:38:58,543 INFO hims: GET /api/admissions/{admission_id} 200 92ms
+2026-12-02 17:39:04,472 INFO hims: GET /api/admissions/{admission_id} 200 891ms
+2026-12-02 17:39:11,324 INFO hims: GET /api/admissions/{admission_id} 200 1828ms
+2026-12-02 17:39:16,727 INFO hims: GET /api/admissions/{admission_id} 200 375ms
+2026-12-02 17:39:21,876 INFO hims: GET /api/admissions/{admission_id} 200 78ms
+2026-12-02 17:39:28,942 INFO hims: GET /api/admissions/{admission_id} 200 1985ms
+2026-12-02 17:39:34,045 INFO hims: GET /api/admissions/{admission_id} 200 78ms
+2026-12-02 17:39:39,202 INFO hims: GET /api/admissions/{admission_id} 200 125ms
+2026-12-02 17:39:44,284 INFO hims: GET /api/admissions/{admission_id} 200 46ms
+2026-12-02 17:39:49,411 INFO hims: GET /api/admissions/{admission_id} 200 92ms
+2026-12-02 17:39:54,479 INFO hims: GET /api/admissions/{admission_id} 200 46ms
+2026-12-02 17:39:59,989 INFO hims: GET /api/admissions/{admission_id} 200 484ms
+2026-12-02 17:40:05,307 INFO hims: GET /api/admissions/{admission_id} 200 171ms
+2026-12-02 17:40:10,541 INFO hims: GET /api/admissions/{admission_id} 200 217ms
+2026-12-02 17:40:13,742 INFO httpx: HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-02 17:40:13,891 INFO hims: POST /api/admissions/{admission_id}/summary/ai-draft 200 489187ms
+2026-12-02 17:40:15,840 INFO hims: GET /api/admissions/{admission_id} 200 155ms
+2026-12-02 17:40:21,018 INFO hims: GET /api/admissions/{admission_id} 200 156ms
+2026-12-02 17:40:26,082 INFO hims: GET /api/admissions/{admission_id} 200 62ms
+2026-12-02 17:40:31,186 INFO hims: GET /api/admissions/{admission_id} 200 78ms
+2026-12-02 17:40:36,481 INFO hims: GET /api/admissions/{admission_id} 200 280ms
+2026-12-02 17:40:41,743 INFO hims: GET /api/admissions/{admission_id} 200 234ms
+2026-12-02 17:40:46,843 INFO hims: GET /api/admissions/{admission_id} 200 46ms
+2026-12-02 17:40:51,881 INFO hims: GET /api/admissions/{admission_id} 200 31ms
+2026-12-02 17:40:56,922 INFO hims: GET /api/admissions/{admission_id} 200 30ms
+2026-12-02 17:41:01,966 INFO hims: GET /api/admissions/{admission_id} 200 30ms
+2026-12-02 17:41:07,043 INFO hims: GET /api/admissions/{admission_id} 200 46ms
+2026-12-02 17:41:12,096 INFO hims: GET /api/admissions/{admission_id} 200 14ms
+2026-12-02 17:41:17,151 INFO hims: GET /api/admissions/{admission_id} 200 30ms
+2026-12-02 17:41:22,193 INFO hims: GET /api/admissions/{admission_id} 200 32ms
+2026-12-02 17:41:27,245 INFO hims: GET /api/admissions/{admission_id} 200 32ms
+2026-12-02 17:41:32,289 INFO hims: GET /api/admissions/{admission_id} 200 30ms
+2026-12-02 17:41:37,419 INFO hims: GET /api/admissions/{admission_id} 200 108ms
+2026-12-02 17:41:42,473 INFO hims: GET /api/admissions/{admission_id} 200 30ms
+2026-12-02 17:41:47,531 INFO hims: GET /api/admissions/{admission_id} 200 30ms
+2026-12-02 17:41:52,599 INFO hims: GET /api/admissions/{admission_id} 200 46ms
+2026-12-02 17:41:57,649 INFO hims: GET /api/admissions/{admission_id} 200 30ms
+2026-12-02 17:42:03,752 INFO hims: GET /api/admissions/{admission_id} 200 891ms
+2026-12-02 17:42:09,354 INFO hims: GET /api/admissions/{admission_id} 200 578ms
+2026-12-02 17:42:15,796 INFO hims: GET /api/admissions/{admission_id} 200 1421ms
+2026-12-02 17:42:20,947 INFO hims: GET /api/admissions/{admission_id} 200 125ms
+2026-12-02 17:42:32,615 INFO hims: GET /api/admissions/{admission_id} 200 2203ms
+2026-12-02 17:42:38,563 INFO hims: GET /api/admissions/{admission_id} 200 281ms
+2026-12-02 17:42:43,784 INFO hims: GET /api/admissions/{admission_id} 200 217ms
+2026-12-02 17:42:53,151 INFO hims: GET /api/admissions/{admission_id} 200 1562ms
+2026-12-02 17:43:02,127 INFO hims: GET /api/admissions/{admission_id} 200 469ms
+2026-12-02 17:43:23,675 INFO httpx: HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2026-12-02 17:43:55,940 INFO hims: POST /api/auth/refresh 200 110ms
+2026-12-02 17:49:41,039 INFO httpx: HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2026-12-02 17:54:57,953 INFO httpx: HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2026-12-02 17:59:52,306 INFO httpx: HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2026-12-02 18:05:29,410 INFO httpx: HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2026-12-02 18:05:29,523 INFO hims.ocr: OCR finished for attachment 02a3a0a7-2caa-4b00-aa9f-01c21ff32de9 in 1808953 ms
+2026-12-02 21:21:39,651 INFO hims: GET /api/options 401 16ms
+2026-12-02 21:21:39,653 INFO hims: GET /api/auth/me 401 32ms
+2026-12-02 21:21:39,654 INFO hims: GET /api/admissions/{admission_id} 401 16ms
+2026-12-02 21:21:39,692 INFO hims: GET /api/admissions/{admission_id} 401 0ms
+2026-12-02 21:21:39,705 INFO hims: POST /api/auth/logout 204 16ms
+2026-12-02 21:21:40,095 INFO hims: GET /api/public/health 200 32ms
+2026-12-02 21:21:40,283 INFO hims: GET /api/auth/me 401 15ms
+2026-12-02 21:21:40,294 INFO hims: POST /api/auth/refresh 401 0ms
+2026-12-02 21:21:40,324 INFO hims: POST /api/auth/refresh 401 0ms
+2026-12-02 21:48:03,119 INFO hims: GET /api/auth/me 401 0ms
+2026-12-02 21:48:03,151 INFO hims: POST /api/auth/refresh 401 0ms
+2026-12-02 21:48:03,320 INFO hims: POST /api/auth/refresh 401 0ms

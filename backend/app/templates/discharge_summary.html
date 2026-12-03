@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Discharge Summary</title>
+<style>
+  /* Kept simple so it works with both xhtml2pdf and WeasyPrint. Edit freely. */
+  @page {
+    size: A4;
+    margin: 1.6cm 1.5cm 2.2cm 1.5cm;
+    @frame footer { -pdf-frame-content: footer; bottom: 0.6cm; margin-left: 1.5cm; margin-right: 1.5cm; height: 1.4cm; }
+  }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 10pt; color: #111; line-height: 1.35; }
+  .letterhead { border-bottom: 2px solid #0f4c81; padding-bottom: 6px; margin-bottom: 8px; }
+  .letterhead td { vertical-align: middle; }
+  .hosp-name { font-size: 16pt; font-weight: bold; color: #0f4c81; }
+  .hosp-meta { font-size: 8.5pt; color: #444; }
+  h1 { font-size: 13pt; text-align: center; margin: 6px 0 8px 0; letter-spacing: 1px; }
+  .draft { color: #b00020; font-size: 11pt; text-align: center; font-weight: bold; border: 1px solid #b00020; padding: 3px; margin-bottom: 6px; }
+  table.info { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+  table.info td { border: 1px solid #bbb; padding: 3px 5px; font-size: 9pt; }
+  table.info td.k { background: #eef3f8; font-weight: bold; width: 17%; }
+  h2 { font-size: 10.5pt; color: #0f4c81; border-bottom: 1px solid #c9d6e3; margin: 10px 0 3px 0; padding-bottom: 1px; }
+  h3 { font-size: 9.5pt; margin: 6px 0 2px 0; color: #333; }
+  .text { font-size: 9.5pt; }
+  .empty { color: #888; font-style: italic; font-size: 9pt; }
+  table.meds { width: 100%; border-collapse: collapse; margin-top: 3px; }
+  table.meds th { background: #0f4c81; color: #fff; font-size: 8.5pt; text-align: left; padding: 3px 4px; }
+  table.meds td { border-bottom: 1px solid #ddd; font-size: 9pt; padding: 3px 4px; }
+  .sign { margin-top: 18px; width: 100%; }
+  .sign td { vertical-align: bottom; font-size: 9pt; }
+  .footer { font-size: 7.5pt; color: #555; }
+</style>
+</head>
+<body>
+<table class="letterhead" width="100%">
+  <tr>
+    {% if c.hospital.logo %}<td width="70"><img src="{{ c.hospital.logo }}" width="60"></td>{% endif %}
+    <td>
+      <div class="hosp-name">{{ c.hospital.name }}</div>
+      <div class="hosp-meta">{{ c.hospital.address }}{% if c.hospital.phone %} &nbsp;|&nbsp; Ph: {{ c.hospital.phone }}{% endif %}{% if c.hospital.email %} &nbsp;|&nbsp; {{ c.hospital.email }}{% endif %}</div>
+    </td>
+    {% if qr %}<td width="80" align="right"><img src="{{ qr }}" width="68"></td>{% endif %}
+  </tr>
+</table>
+
+<h1>DISCHARGE SUMMARY</h1>
+{% if draft %}<div class="draft">DRAFT — NOT FINALISED — NOT VALID FOR CLINICAL USE</div>{% endif %}
+
+<table class="info">
+  <tr><td class="k">Patient Name</td><td>{{ c.patient.name }}</td><td class="k">UHID / MRN</td><td>{{ c.patient.uhid or "—" }}</td></tr>
+  <tr><td class="k">Age / Gender</td><td>{{ c.patient.age }} yrs / {{ c.patient.gender }}</td><td class="k">Contact</td><td>{{ c.patient.contact or "—" }}</td></tr>
+  <tr><td class="k">Admission Type</td><td>{{ c.admission.type }}</td><td class="k">Bed No</td><td>{{ c.admission.bed_no or "—" }}</td></tr>
+  <tr><td class="k">Date of Admission</td><td>{{ fmt_dt(c.admission.admitted_at) }}</td><td class="k">Date of Discharge</td><td>{{ fmt_dt(c.admission.discharged_at) }}</td></tr>
+  <tr><td class="k">Severity on Admission</td><td>{{ c.admission.severity }}</td><td class="k">Condition at Discharge</td><td>{{ c.admission.condition_at_discharge or "—" }}</td></tr>
+  <tr><td class="k">Consultant</td><td>{{ c.doctor.name }}</td><td class="k">Department</td><td>{{ c.admission.department or c.doctor.department or "—" }}</td></tr>
+</table>
+
+{% macro meds_table(rows) %}
+  {# xhtml2pdf needs the width on EVERY cell (header and body) to lay columns out correctly. #}
+  <table class="meds" width="100%" repeat="1">
+    <tr>
+      <th width="4%">#</th><th width="27%">Medicine</th><th width="11%">Dose</th><th width="9%">Route</th>
+      <th width="14%">Frequency</th><th width="14%">Duration</th><th width="21%">Notes</th>
+    </tr>
+    {% for m in rows %}
+    <tr>
+      <td width="4%">{{ loop.index }}</td><td width="27%">{{ m.drug }}</td><td width="11%">{{ m.dose }}</td>
+      <td width="9%">{{ m.route }}</td><td width="14%">{{ m.frequency }}</td><td width="14%">{{ m.duration }}</td>
+      <td width="21%">{{ m.notes }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+{% endmacro %}
+
+{% for group, secs in groups %}
+  {% if group %}
+    <h2>{{ group }}</h2>
+    {% for s in secs %}
+      <h3>{{ s.title }}</h3>
+      {% if s.text.strip() %}<div class="text">{{ s.text | nl2br }}</div>{% else %}<div class="empty">Not recorded</div>{% endif %}
+    {% endfor %}
+  {% else %}
+    {% for s in secs %}
+      <h2>{{ s.title }}</h2>
+      {% if s.text.strip() %}<div class="text">{{ s.text | nl2br }}</div>{% else %}<div class="empty">Not recorded</div>{% endif %}
+      {% if s.key == "drug_history" and c.medications.history %}{{ meds_table(c.medications.history) }}{% endif %}
+      {% if s.key == "post_discharge_instructions" and c.medications.discharge %}
+        <h3>Discharge Medications</h3>
+        {{ meds_table(c.medications.discharge) }}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endfor %}
+
+<h2>Follow-up</h2>
+<div class="text">Date: {{ fmt_d(c.admission.follow_up_date) }}{% if c.admission.follow_up_with %} &nbsp;&nbsp; With: {{ c.admission.follow_up_with }}{% endif %}</div>
+<div class="empty">Times are shown in hospital local time.</div>
+
+<table class="sign">
+  <tr>
+    <td width="60%">
+      {% if summary %}Finalised on {{ finalised_at }}{% if finalised_by_name %} by {{ finalised_by_name }}{% endif %}{% endif %}
+    </td>
+    <td align="right">
+      {% if c.doctor.signature and summary %}<img src="{{ c.doctor.signature }}" height="40"><br>{% else %}<br><br>{% endif %}
+      ______________________________<br>
+      <b>{{ c.doctor.name }}</b><br>
+      Doctor ID: {{ c.doctor.doctor_id }}{% if c.doctor.department %}<br>{{ c.doctor.department }}{% endif %}
+    </td>
+  </tr>
+</table>
+
+<div id="footer" class="footer">
+  <table width="100%"><tr>
+    <td>{% if summary %}Summary ID {{ summary.verification_code }} &middot; Version {{ summary.version_no }} &middot; Verify: {{ verify_url }}{% else %}DRAFT printed {{ printed_at }}{% endif %}</td>
+    <td align="right">Page <pdf:pagenumber> of <pdf:pagecount></td>
+  </tr></table>
+</div>
+</body>
+</html>

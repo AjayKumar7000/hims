@@ -1,0 +1,73 @@
+# HIMS — production stack (NOT started yet; start only when you decide to deploy).
+#   1. cp .env.example .env   and fill in secrets (python -m app.cli gen-keys)
+#   2. docker compose up -d --build
+#   3. docker compose exec api python -m app.cli create-admin
+#   4. docker compose exec ollama ollama pull glm-ocr
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hims
+      POSTGRES_USER: hims
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hims"]
+      interval: 10s
+      retries: 5
+
+  ollama:
+    # Pinned to the Ollama version GLM-OCR was tested with on the dev machine.
+    # Check the tag exists on Docker Hub before the first deploy.
+    image: ollama/ollama:0.40.18
+    restart: unless-stopped
+    volumes:
+      - ollama_models:/root/.ollama
+    networks: [internal]
+    # Uncomment for an NVIDIA GPU (much faster OCR):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HIMS_OLLAMA_URL: http://ollama:11434
+      HIMS_AI_BASE_URL: http://ollama:11434
+      HIMS_STORAGE_DIR: /app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    volumes:
+      - file_store:/app/storage
+    networks: [internal]
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      HIMS_DOMAIN: ${HIMS_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+    depends_on: [api]
+    networks: [internal]
+
+networks:
+  internal: {}
+
+volumes:
+  db_data: {}
+  file_store: {}
+  ollama_models: {}
+  caddy_data: {}
